@@ -1,49 +1,76 @@
 
-function checkPerformance() {
+function analysePerformance() {
 
-    // Get student name
+    // Get student details
     let name = document.getElementById("studentName").value;
+    let roll = document.getElementById("rollNumber").value;
 
-    // Get student marks
-    let marks = Number(document.getElementById("marks").value);
+    // Get subject marks
+    let java = Number(document.getElementById("java").value);
+    let python = Number(document.getElementById("python").value);
+    let dbms = Number(document.getElementById("dbms").value);
+    let maths = Number(document.getElementById("maths").value);
+    let networks = Number(document.getElementById("networks").value);
 
-    // Get result section
-    let result = document.getElementById("result");
+    // Check empty fields
+    let fields = ["java", "python", "dbms", "maths", "networks"];
 
-    // Check input values
-    if (name.trim() === "" || document.getElementById("marks").value === "") {
-        result.innerHTML = "Please enter student name and marks.";
+    if (name.trim() === "" || roll.trim() === "") {
+        alert("Please enter student name and roll number.");
         return;
     }
 
-    // Validate marks
-    if (marks < 0 || marks > 100) {
-        result.innerHTML = "Please enter marks between 0 and 100.";
-        return;
+    for (let field of fields) {
+        let value = document.getElementById(field).value;
+
+        if (value === "" || Number(value) < 0 || Number(value) > 100) {
+            alert("Please enter valid marks between 0 and 100 for all subjects.");
+            return;
+        }
     }
 
-    // Analyse performance
-    let performance;
+    // Calculate total and average
+    let total = java + python + dbms + maths + networks;
+    let average = total / 5;
+    let percentage = (total / 500) * 100;
 
-    if (marks >= 90) {
-        performance = "Excellent Performance!";
+    // Calculate grade
+    let grade;
+
+    if (average >= 90) {
+        grade = "A+";
     }
-    else if (marks >= 75) {
-        performance = "Very Good Performance!";
+    else if (average >= 80) {
+        grade = "A";
     }
-    else if (marks >= 60) {
-        performance = "Good Performance!";
+    else if (average >= 70) {
+        grade = "B";
     }
-    else if (marks >= 40) {
-        performance = "Average Performance!";
+    else if (average >= 60) {
+        grade = "C";
+    }
+    else if (average >= 40) {
+        grade = "D";
     }
     else {
-        performance = "Needs Improvement.";
+        grade = "F";
     }
 
-    // Display result
-    result.innerHTML =
-        "Student Name: " + name +
-        "<br>Marks: " + marks +
-        "<br>Performance: " + performance;
+    // Display results
+    document.getElementById("studentDetails").innerHTML =
+        "Student Name: " + name + "<br>Roll Number: " + roll;
+
+    document.getElementById("total").innerHTML =
+        "Total Marks: " + total + " / 500";
+
+    document.getElementById("average").innerHTML =
+        "Average: " + average.toFixed(2) +
+        "<br>Percentage: " + percentage.toFixed(2) + "%";
+
+    document.getElementById("grade").innerHTML =
+        "Grade: " + grade;
+
+    // Show dashboard
+    document.getElementById("dashboard").style.display = "block";
 }
+
