@@ -1,30 +1,45 @@
 
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Student Performance Analysis</title>
+    <title>Student Performance Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <h1>Student Performance Analysis System</h1>
+    <h1>Student Performance Dashboard</h1>
 
     <div class="container">
 
-        <h2>Enter Student Details</h2>
+        <h2>Student Details</h2>
 
         <input type="text" id="studentName"
         placeholder="Enter Student Name">
 
-        <input type="number" id="marks"
-        placeholder="Enter Marks (0-100)">
+        <input type="text" id="rollNumber"
+        placeholder="Enter Roll Number">
 
-        <button onclick="checkPerformance()">
+        <h2>Enter Subject Marks</h2>
+
+        <input type="number" id="java" placeholder="Java Marks">
+        <input type="number" id="python" placeholder="Python Marks">
+        <input type="number" id="dbms" placeholder="DBMS Marks">
+        <input type="number" id="maths" placeholder="Mathematics Marks">
+        <input type="number" id="networks" placeholder="Computer Networks Marks">
+
+        <button onclick="analysePerformance()">
             Analyse Performance
         </button>
 
-        <h3 id="result"></h3>
+        <div id="dashboard">
+            <h2>Performance Report</h2>
+            <p id="studentDetails"></p>
+            <p id="total"></p>
+            <p id="average"></p>
+            <p id="grade"></p>
+        </div>
 
     </div>
 
