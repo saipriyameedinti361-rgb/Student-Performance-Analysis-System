@@ -1,0 +1,66 @@
+
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f5fa;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* Main heading */
+h1 {
+    background-color: #263b64;
+    color: white;
+    padding: 25px;
+    margin: 0;
+}
+
+/* Main container */
+.container {
+    background-color: white;
+    width: 350px;
+    margin: 60px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Subheading */
+h2 {
+    color: #263b64;
+}
+
+/* Input fields */
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+/* Button styling */
+button {
+    background-color: #263b64;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 15px;
+}
+
+/* Button hover effect */
+button:hover {
+    background-color: #4169a1;
+}
+
+/* Result styling */
+#result {
+    color: #263b64;
+    margin-top: 20px;
+}
